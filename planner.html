@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate - 일정 플래너</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- PC 네비게이션 -->
+    <nav class="nav-desktop">
+      <div class="nav-container">
+        <a href="index.html" class="logo">✈️ TravelMate</a>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">여행 목록</a></li>
+          <li>
+            <a href="planner.html" class="nav-link active">일정 플래너</a>
+          </li>
+          <li><a href="map.html" class="nav-link">지도</a></li>
+          <li><a href="settings.html" class="nav-link">설정</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 모바일 헤더 -->
+    <header class="header-mobile">
+      <div class="mobile-header-content">
+        <a href="index.html"><h1>✈️ TravelMate</h1></a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-menu-link">여행 목록</a>
+        <a href="planner.html" class="mobile-menu-link active">일정 플래너</a>
+        <a href="map.html" class="mobile-menu-link">지도</a>
+        <a href="settings.html" class="mobile-menu-link">설정</a>
+      </div>
+    </header>
+
+    <!-- main contents -->
+    <main class="main-content">
+      <section class="page active">
+        <div class="planner-header">
+          <a href="index.html" class="btn-back">← 목록으로</a>
+          <div id="plannerTripInfo" class="trip-info-summary">
+            <h2 id="plannerTripName">여행을 선택해주세요</h2>
+            <p id="plannerTripDates"></p>
+            <p id="plannerTripCity"></p>
+          </div>
+        </div>
+
+        <div class="planner-container">
+          <!-- PC: 왼쪽 Day -->
+          <aside class="days-sidebar" id="daysSidebar">
+            <h3>일정</h3>
+            <div id="daysList" class="days-list"></div>
+          </aside>
+
+          <!-- 오른쪽/모바일: 일정 -->
+          <div class="schedule-content">
+            <div class="day-selector-mobile" id="daySelectorMobile">
+              <!-- 모바일용 Day 선택 -->
+            </div>
+
+            <div class="schedule-header">
+              <h3 id="currentDayTitle">Day 1</h3>
+              <button class="btn-primary btn-small" id="btnAddSchedule">
+                + 일정 추가
+              </button>
+            </div>
+
+            <div id="scheduleList" class="schedule-timeline"></div>
+
+            <div id="emptySchedule" class="empty-state">
+              <p>이 날짜에는 일정이 없습니다. 일정을 추가해보세요!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 일정 추가/수정 모달 -->
+    <div id="scheduleModal" class="modal-page hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="scheduleFormTitle">일정 추가</h2>
+          <button class="btn-close" id="btnCloseScheduleForm">✕</button>
+        </div>
+        <form id="scheduleForm" class="trip-form">
+          <input type="hidden" id="scheduleId" name="scheduleId" />
+          <input type="hidden" id="scheduleDay" name="scheduleDay" />
+
+          <div class="form-group">
+            <label for="scheduleTime">시간 *</label>
+            <input type="time" id="scheduleTime" name="scheduleTime" required />
+          </div>
+
+          <div class="form-group">
+            <label for="schedulePlace">장소 이름 *</label>
+            <input
+              type="text"
+              id="schedulePlace"
+              name="schedulePlace"
+              required
+              placeholder="예: 제주공항"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="scheduleTag">태그</label>
+            <select id="scheduleTag" name="scheduleTag" class="filter-select">
+              <option value="">선택 안함</option>
+              <option value="관광">관광</option>
+              <option value="식사">식사</option>
+              <option value="이동">이동</option>
+              <option value="숙소">숙소</option>
+              <option value="쇼핑">쇼핑</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="scheduleMemo">메모</label>
+            <textarea
+              id="scheduleMemo"
+              name="scheduleMemo"
+              rows="3"
+              placeholder="일정에 대한 메모를 입력하세요..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              id="btnCancelScheduleForm"
+            >
+              취소
+            </button>
+            <button type="submit" class="btn-primary">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 모바일 하단 -->
+    <nav class="tabbar-mobile">
+      <a href="index.html" class="tab-item">
+        <span class="tab-icon">📋</span>
+        <span class="tab-label">목록</span>
+      </a>
+      <a href="planner.html" class="tab-item active">
+        <span class="tab-icon">📅</span>
+        <span class="tab-label">일정</span>
+      </a>
+      <a href="map.html" class="tab-item">
+        <span class="tab-icon">🗺️</span>
+        <span class="tab-label">지도</span>
+      </a>
+      <a href="settings.html" class="tab-item">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-label">설정</span>
+      </a>
+    </nav>
+
+    <script src="common.js"></script>
+    <script src="planner.js"></script>
+  </body>
+</html>
